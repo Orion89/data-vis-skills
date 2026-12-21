@@ -1,10 +1,10 @@
 # Data Vis Skills
 
 ![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-blue.svg)
-![Skills: 4](https://img.shields.io/badge/Skills-4-green.svg)
+![Skills: 5](https://img.shields.io/badge/Skills-5-green.svg)
 ![Estándar: Agent Skills](https://img.shields.io/badge/Est%C3%A1ndar-Agent%20Skills-orange.svg)
 
-> Colección de skills para agentes de IA sobre visualización de datos, dashboards, storytelling analítico y diseño de presentaciones.
+> Colección de skills para agentes de IA sobre visualización de datos, dashboards, storytelling analítico, análisis exploratorio de texto y diseño de presentaciones.
 
 ## Tabla de Contenidos
 
@@ -15,6 +15,7 @@
   - [data-storytelling](#data-storytelling)
   - [dashboard-ui-engineering](#dashboard-ui-engineering)
   - [designing-slides](#designing-slides)
+  - [exploratory-text-analysis](#exploratory-text-analysis)
 - [Estructura del Repositorio](#estructura-del-repositorio)
 - [Instalación y Uso](#instalación-y-uso)
 - [Convenciones para Futuras Skills](#convenciones-para-futuras-skills)
@@ -29,13 +30,15 @@ Una **skill** es una carpeta que contiene un archivo `SKILL.md` con metadatos (`
 
 ### Sinergia entre las skills
 
-Las cuatro skills cubren un pipeline completo de comunicación de datos y pueden combinarse:
+Las cinco skills cubren un pipeline completo de comunicación de datos y pueden combinarse:
 
 ```
 Datos crudos ──▶ data-storytelling ──▶ data-vis ──▶ dashboard-ui-engineering ──▶ designing-slides
 (extracción de      (narrativa y          (gráfico         (interface                  (deck de
 insights)            estructural)           efectivo)        analítica)                  presentación)
 ```
+
+Para corpus de texto (noticias, reseñas, transcripciones, redes sociales), `exploratory-text-analysis` actúa como puerta de entrada especializada del pipeline: perfila el corpus, extrae su estructura analítica (temas, sentimiento, redes, evolución temporal) y alimenta a las demás skills con hallazgos listos para narrar y visualizar.
 
 ## Catálogo de Skills
 
@@ -45,6 +48,7 @@ insights)            estructural)           efectivo)        analítica)        
 | [`data-storytelling`](#data-storytelling) | Narrativa analítica con marcos PGAI, ABT y arco de Freytag, estrategias de Gary Klein y segmentación por audiencia. | Traducir hallazgos técnicos densos en decisiones de negocio. |
 | [`dashboard-ui-engineering`](#dashboard-ui-engineering) | Ingeniería de frontends de dashboards: jerarquía visual, precisión perceptiva, teoría de color, accesibilidad y estados de UI resilientes. | BI, KPI scorecards, monitores ejecutivos y vistas analíticas. |
 | [`designing-slides`](#designing-slides) | Diseño de presentaciones técnicas de alto impacto: temas estéticos, contenido técnico, layouts y entrega. | Decks para audiencias developer y técnicas. |
+| [`exploratory-text-analysis`](#exploratory-text-analysis) | EDA de corpus de texto: perfilado automatizado, matriz diagnóstica y 56 patrones visuales con pipelines NLP y stacks modernos (Python + D3). | Exploración, comparación y monitoreo de corpus de texto: noticias, reseñas, transcripciones, redes. |
 
 ## Detalle de Skills
 
@@ -139,6 +143,35 @@ designing-slides/
     └── 05-case-studies.md              # Inspiración y lecciones de presentaciones reales
 ```
 
+### exploratory-text-analysis
+
+Router de producción para el **análisis exploratorio (EDA) de corpus de texto**: recibe un corpus crudo (CSV, JSONL o TXT) y una pregunta analítica, y produce una ruta defendible de datos a visualización a implementación. Su flujo en cuatro fases: perfilado automatizado del corpus (`text_eda_profiler.py`), preparación de tablas listas para graficar (`vis_data_prep.py`), selección del idioma visual mediante una **matriz diagnóstica** (granularidad + propiedades de datos + objetivo analítico → patrón) y verificación contra un checklist de contrato. Sintetiza **56 patrones de visualización** extraídos de la literatura —streamgraphs, word trees, mapas de sentimiento, topic coins, fingerprint strips estilométricos, storylines de alineación, dashboards de cámaras de eco— cada uno con su pipeline NLP, mecánicas de interacción, límites de escala y stack de implementación moderno (pandas, scikit-learn, gensim, Plotly/Altair, D3).
+
+**Casos de uso potenciales:**
+
+- *"Explora este corpus de tweets sobre el lanzamiento del producto"* — el perfilador detecta la estructura y los metadatos del corpus, y recomienda el módulo de referencia adecuado.
+- *"¿Qué temas recorren estos 5.000 informes?"* — modelado de temas con workspace de membresía suave y banco de comparación de modelos.
+- *"¿Cómo evoluciona el sentimiento de estas reseñas mes a mes?"* — streamgraph temporal y streams de sentimiento con certeza y densidad.
+- *"Compara el estilo de dos autores de estos manuscritos"* — fingerprint strips estilométricos y exploradores de vocabulario discriminativo.
+
+**Estructura interna:**
+
+```
+exploratory-text-analysis/
+├── SKILL.md                                     # Router: pipeline de 4 fases, matriz diagnóstica y checklist
+├── references/
+│   ├── 01-corpus-profiles-and-lexical-eda.md        # Perfilado de corpus y EDA léxico (5 patrones)
+│   ├── 02-semantic-spaces-embeddings-and-topics.md  # Espacios semánticos, embeddings y temas (7)
+│   ├── 03-temporal-evolution-and-event-streams.md   # Evolución temporal y streams de eventos (9)
+│   ├── 04-document-profiles-and-close-reading.md    # Perfiles de documento y lectura cercana (9)
+│   ├── 05-sentiment-opinion-and-stance.md           # Sentimiento, opinión y stance (9)
+│   ├── 06-networks-entities-and-conversation.md     # Redes, entidades y conversación (10)
+│   └── 07-comparison-and-alignment.md               # Comparación y alineación (7)
+└── scripts/
+    ├── text_eda_profiler.py   # Triaje del corpus: métricas y ruta recomendada (solo stdlib)
+    └── vis_data_prep.py       # Tablas CSV para graficar: n-gramas, TF-IDF, LDA, co-ocurrencia, sentimiento
+```
+
 ## Estructura del Repositorio
 
 ```
@@ -154,9 +187,13 @@ data-vis-skills/
 ├── data-vis/
 │   ├── SKILL.md
 │   └── references/      (3 archivos)
-└── designing-slides/
+├── designing-slides/
+│   ├── SKILL.md
+│   └── references/      (5 archivos)
+└── exploratory-text-analysis/
     ├── SKILL.md
-    └── references/      (5 archivos)
+    ├── references/      (7 archivos)
+    └── scripts/         (2 scripts)
 ```
 
 ## Instalación y Uso
