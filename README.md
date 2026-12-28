@@ -38,7 +38,7 @@ Datos crudos ──▶ data-storytelling ──▶ data-vis ──▶ dashboard-
 insights)            estructural)           efectivo)        analítica)                  presentación)
 ```
 
-Para corpus de texto (noticias, reseñas, transcripciones, redes sociales), `exploratory-text-analysis` actúa como puerta de entrada especializada del pipeline: perfila el corpus, extrae su estructura analítica (temas, sentimiento, redes, evolución temporal) y alimenta a las demás skills con hallazgos listos para narrar y visualizar.
+Para corpus de texto (noticias, reseñas, transcripciones, redes sociales), `exploratory-text-analysis` es la puerta de entrada especializada del pipeline: perfila el corpus, extrae su estructura analítica (temas, sentimiento, redes, evolución temporal) y alimenta a las demás skills con hallazgos listos para narrar y visualizar.
 
 ## Catálogo de Skills
 
@@ -103,7 +103,7 @@ data-storytelling/
 
 ### dashboard-ui-engineering
 
-Guía experta para diseñar, arquitectura, construir, refactorizar y revisar **frontends de dashboards** en cualquier framework o librería de visualización (React, Vue, Svelte, Next.js, Dash/Plotly, Streamlit, D3.js, ECharts, Recharts, Vega-Lite o HTML/CSS/SVG puro). Su filosofía central: los dashboards son interfaces analíticas no lineales, no presentaciones — *storyframing* sobre narrativa predefinida, divisa visual de Shneiderman (*overview first, zoom and filter, details-on-demand*), selección de gráficos por jerarquía perceptiva (posición > longitud > ángulo > área > color), sistemas de color con máximo 7 tonos categóricos, pruebas en escala de grises, `tabular-nums`, grids responsivos de 12 columnas y estados explícitos de loading/vacío/error.
+Guía experta para el diseño, la arquitectura, la construcción, la refactorización y la revisión de **frontends de dashboards** en cualquier framework o librería de visualización (React, Vue, Svelte, Next.js, Dash/Plotly, Streamlit, D3.js, ECharts, Recharts, Vega-Lite o HTML/CSS/SVG puro). Su filosofía central: los dashboards son interfaces analíticas no lineales, no presentaciones — *storyframing* sobre narrativa predefinida y la divisa visual de Shneiderman (*overview first, zoom and filter, details-on-demand*). La selección de gráficos sigue la jerarquía perceptiva (posición > longitud > ángulo > área > color), con sistemas de color de máximo 7 tonos categóricos y pruebas en escala de grises; la ejecución incluye `tabular-nums`, grids responsivos de 12 columnas y estados explícitos de loading/vacío/error.
 
 **Casos de uso potenciales:**
 
@@ -121,7 +121,7 @@ dashboard-ui-engineering/
 
 ### designing-slides
 
-Guía experta para diseñar y crear **diapositivas de alto impacto**, orientada a elevar presentaciones para desarrolladores y audiencias técnicas mediante estética cohesionada, contenido conciso y principios de diseño profesionales. Principios clave: minimalismo (*less is more*), la regla de la "segunda voz" (las diapositivas complementan, no duplican, el discurso) y contraste extremo para legibilidad desde el fondo de la sala. Su workflow va desde la elección del tema estético hasta la exportación y distribución, con referencias numeradas para contenido técnico (código, fórmulas, tablas), elementos de layout y casos de estudio reales.
+Framework para diseñar y crear **diapositivas de alto impacto** dirigidas a desarrolladores y audiencias técnicas, con estética cohesionada y contenido conciso. Principios clave: minimalismo (*less is more*), la regla de la "segunda voz" (las diapositivas complementan, no duplican, el discurso) y contraste extremo para legibilidad desde el fondo de la sala. Su workflow va desde la elección del tema estético hasta la exportación y distribución, con referencias numeradas para contenido técnico (código, fórmulas, tablas), elementos de layout y casos de estudio reales.
 
 **Casos de uso potenciales:**
 
